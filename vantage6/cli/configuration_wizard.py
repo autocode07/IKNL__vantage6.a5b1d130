@@ -225,11 +225,6 @@ def configuration_wizard(type_, instance_name, environment, system_folders):
     # key (although there might be environments present)
     config_file = Path(dirs.get("config")) / (instance_name + ".yaml")
 
-    if Path(config_file).exists():
-        config_manager = conf_manager.from_file(config_file)
-    else:
-        config_manager = conf_manager(instance_name)
-
     config_manager.put(environment, config)
     config_manager.save(config_file)
 
