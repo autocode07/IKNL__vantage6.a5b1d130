@@ -237,16 +237,12 @@ def configuration_wizard(type_, instance_name, environment, system_folders):
 
 
 def select_configuration_questionaire(type_, system_folders):
-    """Ask which configuration the user wants to use
-
-    It shows only configurations that are in the default folder.
-    """
     context = NodeContext if type_ == "node" else ServerContext
-    configs, f = context.available_configurations(system_folders)
 
     # each collection (file) can contain multiple configs. (e.g. test,
     # dev)
     choices = []
+    configs, f = context.available_configurations(system_folders)
     for config_collection in configs:
 
         envs = config_collection.available_environments
@@ -254,6 +250,10 @@ def select_configuration_questionaire(type_, system_folders):
             choices.append(q.Choice(
                 title=f"{config_collection.name:25} {env}",
                 value=(config_collection.name, env)))
+    """Ask which configuration the user wants to use
+
+    It shows only configurations that are in the default folder.
+    """
 
     if not choices:
         raise Exception("No configurations could be found!")
